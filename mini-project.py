@@ -1,79 +1,110 @@
-# Mini Self Learning Project
+# Project
 
-FILENAME = "contects.txt"
- 
+FN="Vishwa.txt"
 def create_file():
     try:
-        with open(FILENAME,"x") as f:
+        with open(FN,"x") as f:
             pass
-        print("File Created Successfully")
+        print("File Created!")
     except FileExistsError:
-        print("File is Already Exist")
+        print("File is already exist")
 
-def add_contact():
-    Name = input("Enter your name:").strip()
-    Contact = input("Enter your contact number:").strip()
+def add_info():
+    name=input("Enter Your Name:").strip()
+    contact=input("Enter Your Contact Number:").strip()
 
-    if Name == "" or Contact == "":
-        print("Please enter all details")
-    else:
-        with open(FILENAME,"a") as f:
-            f.write(f"{Name},{Contact}\n")
-        print("File Writing Successful")
+    if name== "" or contact == "":
+        print("Enter All Details")
 
-def view_contact():
+    with open(FN,"a") as f:
+        f.write(f"{name},{contact}\n")
+
+def view_info():
     try:
-        with open(FILENAME,"r") as f:
+        with open(FN,"r") as f:
             Contacts = f.readlines()
         if not Contacts:
-            print("NO Data yet!")
+            print("No details yet")
             return
         else:
             for i,line in enumerate(Contacts,start=1):
-                name, contact= line.strip().split(",")
-                print(f"{i}.{name}-{contact.strip(",")}")
+                if "," in line:
+                    name, contact=line.strip().split(",")
+                    print(f"{i}.{name}-{contact.strip(",")}")
+                else:
+                    print(f"{i}. {line}")
     except FileNotFoundError:
-        print("File not Found")
+        print("File not found")
         create_file()
 
-def search_contact():
-
+def search():
     search=input("Enter name:").strip().lower()
     found = False
     try:
-        with open(FILENAME,"r") as f:
+        with open(FN,"r") as f:
             contacts = f.readlines()
-            for line in contacts:
-                name, contact = line.strip().split(",")
-                if search in name.strip().lower():
-                    print(f"{name}-{contact}")
+        if not contacts:
+            print("No data yet!")
+            return
+        else:
+            for i, line in enumerate(contacts,start=1):
+                if "," in line:
+                    name, contact = line.strip().split(",")
+                    print(f"{name},{contact}")
                     found = True
-                else:
-                    print("Name Not Found")
     except FileNotFoundError:
         print("File not found")
+
+def delete():
+    try:
+        with open(FN,"r") as f:
+            contactss = f.readlines()
+        if not contactss:
+            print("No contacts to delete")
+            return
+        for line in enumerate(contactss,start=1):
+            if "," in line:
+                name, contact=line.strip().split(",")
+                print(f"{name}-{contact}")
+            
+        num = int(input("Enter number:".strip()))
+        if num <= 1 <= len(contactss):
+            removed=contactss.pop(num-1)
+            with open(FN,"w") as f:
+                f.writelines(contactss)
+            print(f"Deleted:{removed.strip()}")
+        else:
+            print("Not found")
+    except FileNotFoundError:
+        print("File not found")
+
 
 def main():
     create_file()
     while True:
-        print("\n1. Add Data")
-        print("2. View Data")
-        print("3. Search Data")
-        print("4. Exit")
+        print("\n1. Add Details")
+        print("2. View Deatils")
+        print("3. Search")
+        print("4. Delete")
+        print("5. Exit")
         choice=input("Enter Choice(1-5):").strip()
 
         if choice == "1":
-            add_contact()
+            add_info()
             break
         elif choice == "2":
-            view_contact()
+            view_info()
             break
         elif choice == "3":
-            search_contact()
+            search()
             break
         elif choice == "4":
-            print("Exit")
+            delete()
+            break
+        elif choice == "5":
+            print("Bye")
             break
         else:
-            print("Invalid Choice")
+            print("Invalid choice")
 main()
+        
